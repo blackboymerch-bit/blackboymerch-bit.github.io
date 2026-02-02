@@ -1,0 +1,310 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: radial-gradient(circle at top, #ff9a9e, #2b1055);
+    overflow: hidden;
+}
+
+/* Name Input Section */
+.name-input-section {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    animation: slideDown 0.5s ease-in;
+}
+
+.name-input-section h3 {
+    color: white;
+    margin-bottom: 10px;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.name-inputs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.name-input {
+    padding: 8px 15px;
+    border: 2px solid #ff9a9e;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #2b1055;
+    font-size: 13px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.name-input:focus {
+    border-color: #fc466b;
+    background: white;
+    box-shadow: 0 0 10px rgba(252, 70, 107, 0.3);
+}
+
+.update-btn {
+    padding: 8px 20px;
+    background: linear-gradient(135deg, #ff9a9e, #fc466b);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.update-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(252, 70, 107, 0.4);
+}
+
+.update-btn:active {
+    transform: scale(0.95);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* Scene */
+.scene {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+/* Cinematic glow */
+.cinematic-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.15), transparent);
+    animation: pulse 6s infinite;
+}
+
+/* Couple */
+.couple {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    animation: sway 4s ease-in-out infinite;
+    z-index: 2;
+}
+
+.person {
+    width: 70px;
+    height: 140px;
+    border-radius: 35px;
+    position: relative;
+}
+
+.person::before {
+    content: "";
+    width: 55px;
+    height: 55px;
+    background: #ffe0bd;
+    border-radius: 50%;
+    position: absolute;
+    top: -35px;
+    left: 7px;
+}
+
+.male { background: #3f5efb; }
+.female { background: #fc466b; }
+
+.hands {
+    width: 40px;
+    height: 10px;
+    background: #ffe0bd;
+    border-radius: 10px;
+}
+
+/* Kiss */
+.kiss {
+    font-size: 42px;
+    margin-top: 10px;
+    animation: kiss 3s infinite;
+    z-index: 2;
+}
+
+/* Text */
+.love-text {
+    margin: 20px;
+    max-width: 600px;
+    animation: fadeUp 2s ease-in;
+    z-index: 2;
+}
+
+.love-text h1 {
+    font-size: 36px;
+}
+
+.verse {
+    margin-top: 10px;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.verse span {
+    display: block;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+/* Proposal button */
+.proposal-btn {
+    margin-top: 20px;
+    padding: 14px 30px;
+    border-radius: 30px;
+    border: none;
+    background: gold;
+    color: #2b1055;
+    font-size: 18px;
+    cursor: pointer;
+    animation: glow 2s infinite;
+    z-index: 2;
+}
+
+/* Proposal reveal */
+.proposal {
+    margin-top: 15px;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: 0.6s;
+    z-index: 2;
+}
+
+.proposal.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Hearts */
+.hearts span {
+    position: absolute;
+    bottom: -30px;
+    font-size: 22px;
+    animation: floatHearts 7s linear infinite;
+}
+
+.hearts span:nth-child(1){left:10%; animation-delay:0s;}
+.hearts span:nth-child(2){left:25%; animation-delay:1s;}
+.hearts span:nth-child(3){left:40%; animation-delay:2s;}
+.hearts span:nth-child(4){left:60%; animation-delay:3s;}
+.hearts span:nth-child(5){left:75%; animation-delay:4s;}
+.hearts span:nth-child(6){left:90%; animation-delay:5s;}
+
+/* Music */
+.music-btn {
+    margin-top: 15px;
+    padding: 10px 25px;
+    border-radius: 30px;
+    border: none;
+    background: white;
+    color: #fc466b;
+    cursor: pointer;
+    z-index: 2;
+}
+
+/* Animations */
+@keyframes sway {
+    0%,100% { transform: translateX(0); }
+    50% { transform: translateX(12px); }
+}
+
+@keyframes kiss {
+    0%,100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatHearts {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-800px) scale(1.6); opacity: 0; }
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 0 10px gold; }
+    50% { box-shadow: 0 0 25px gold; }
+    100% { box-shadow: 0 0 10px gold; }
+}
+
+@keyframes pulse {
+    0%,100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* Git Footer */
+.git-footer {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+.git-link {
+    display: inline-block;
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.git-link:hover {
+    background: rgba(0, 0, 0, 0.8);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .love-text h1 { font-size: 28px; }
+    
+    .git-footer {
+        bottom: 10px;
+        right: 10px;
+    }
+    
+    .git-link {
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+}

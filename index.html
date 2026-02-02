@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Forever With You</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="name-input-section">
+    <h3>Personalize Your Love Story</h3>
+    <div class="name-inputs">
+        <input type="text" id="maleName" class="name-input" placeholder="Enter male name" maxlength="20">
+        <input type="text" id="femaleName" class="name-input" placeholder="Enter female name" maxlength="20">
+        <button onclick="updateNames()" class="update-btn">Update</button>
+    </div>
+</div>
+
+<div class="scene">
+    <div class="cinematic-glow"></div>
+
+    <div class="couple">
+        <div class="person male"></div>
+        <div class="hands"></div>
+        <div class="person female"></div>
+    </div>
+
+    <div class="kiss">💋</div>
+
+    <div class="love-text">
+        <h1><span id="displayText">I ❤️ You</span></h1>
+        <p class="verse">
+            “Many waters cannot quench love,  
+            neither can floods drown it.”  
+            <span>— Song of Solomon 8:7</span>
+        </p>
+    </div>
+
+    <button class="proposal-btn" onclick="showProposal()">
+        💍 Will You Marry Me?
+    </button>
+
+    <div class="proposal" id="proposal">
+        <h2>She said YES 💖</h2>
+        <p>Our love is written by God.</p>
+    </div>
+
+    <div class="hearts">
+        <span>❤</span><span>❤</span><span>❤</span>
+        <span>❤</span><span>❤</span><span>❤</span>
+    </div>
+
+    <button onclick="document.getElementById('music').play()" class="music-btn">
+        ▶ Play Our Song
+    </button>
+
+    <audio id="music" loop>
+        <source src="love.mp3" type="audio/mpeg">
+    </audio>
+
+    <footer class="git-footer">
+        <a href="https://github.com/blackboymerch-bit/lovestory" target="_blank" class="git-link">
+            <!-- 🔗 View on GitHub -->
+        </a>
+    </footer>
+</div>
+
+<script>
+function showProposal() {
+    document.getElementById("proposal").classList.add("show");
+}
+
+function updateNames() {
+    const maleName = document.getElementById("maleName").value.trim();
+    const femaleName = document.getElementById("femaleName").value.trim();
+    const displayText = document.getElementById("displayText");
+    
+    if (maleName || femaleName) {
+        const maleDisplay = maleName || "He";
+        const femaleDisplay = femaleName || "She";
+        displayText.textContent = maleDisplay + " ❤️ " + femaleDisplay;
+    } else {
+        displayText.textContent = "I ❤️ You";
+    }
+}
+
+// Allow Enter key to update names
+document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById("maleName").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") updateNames();
+    });
+    document.getElementById("femaleName").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") updateNames();
+    });
+});
+</script>
+
+</body>
+</html>
